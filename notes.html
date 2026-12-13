@@ -3858,6 +3858,8 @@ function App(){
       {/* Rail */}
       <div className="rail no-print">
         <div className="rail-logo">LC</div>
+        <a className="rail-btn" href="index.html" style={{textDecoration:'none'}}><I name="ChevR" size={16} style={{transform:'rotate(180deg)'}}/><span className="tooltip">Back to Action Items</span></a>
+        <div className="rail-divider"/>
         <button className={'rail-btn'+(zenMode?' active':'')} onClick={()=>setZenMode(z=>!z)}><I name="Maximize" size={16}/><span className="tooltip">Zen Mode ⌃⇧Z</span></button>
         <button className={'rail-btn'+(splitMode?' active':'')} onClick={()=>setSplitMode(m=>!m)}><I name="Cols" size={16}/><span className="tooltip">Split View ⌃⇧S</span></button>
         <div className="rail-divider"/>
