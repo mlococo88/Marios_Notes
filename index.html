@@ -1361,11 +1361,12 @@
         }
 
         function saveGlobalAdd() {
-            const pid = parseInt(document.getElementById('global-add-project').value);
+            const pid = document.getElementById('global-add-project').value; // keep as-is: ids can be decimals or strings
             const desc = document.getElementById('global-add-desc').value.trim();
             if(!desc) return;
 
             const p = data.projects.find(x => sameId(x.id, pid));
+            if (!p) { showToast('Pick a project first'); return; }
             p.tasks.push({
                 id: ++taskIdCounter,
                 desc: desc,
@@ -1762,7 +1763,7 @@
         }
         function deleteProj(id) {
             if(confirm('Delete project and ALL tasks?')) {
-                data.projects = data.projects.filter(x => x.id !== id);
+                data.projects = data.projects.filter(x => !sameId(x.id, id)); // ids arrive as strings from onclick
                 saveData(); openSettingsModal();
             }
         }
